@@ -25,6 +25,11 @@ const ORTULU = new Set("rektus-abdominis erektor-spina levator-scapulae skalen a
 const tekMi = k => !!k.derin || ORTULU.has(k.id);
 const BOLGE_YON = { bacak: 30, omuz: 180, kalca: 150 };
 
+// Mobil başlık satırı: geri, ad, önceki ve sonraki. Masaüstünde gizlidir.
+const OK = { g: "M15 5l-7 7 7 7", i: "M9 5l7 7-7 7" };
+const okSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const mbar = (ad, alt, geri, geriAd, on, a, b) => `<div class="mbar">${geri ? `<a class="mgeri" href="#${geri}" aria-label="${geriAd}">${okSvg("M20 12H5M11 5l-7 7 7 7")}</a>` : ""}<div><b>${ad}</b>${alt ? `<small>${alt}</small>` : ""}</div>${a ? `<a href="#${on}${a.id}" aria-label="Önceki: ${a.ad}">${okSvg(OK.g)}</a><a href="#${on}${b.id}" aria-label="Sonraki: ${b.ad}">${okSvg(OK.i)}</a>` : ""}</div>`;
+const komsu = (l, x) => { const i = l.indexOf(x), n = l.length; return [l[(i + n - 1) % n], l[(i + 1) % n]]; };
 const ikili = (on, a, b) => `<div class="ikili"><a href="#${on}${a.id}"><small>Önceki</small>${a.ad}</a><a href="#${on}${b.id}"><small>Sonraki</small>${b.ad}</a></div>`;
 
 // ---------- Atlas
@@ -35,7 +40,7 @@ function atlasListe() {
   $("#kasliste").innerHTML = l.length ? l.map(satir).join("") : `<li>"${sorgu.replace(/[<&]/g, "")}" için kas bulunamadı. Latince adı veya bir hareketi deneyin.</li>`;
 }
 function atlas(temiz) {
-  panel.innerHTML = `<h1>Kasa dokunun, bilgisi açılsın</h1><p>Her kas için origo, insersiyo, sinir, palpasyon, kas testi ve germe bilgisi var.</p>
+  panel.innerHTML = `<p class="mtanit"><b>Origo Anatomi</b> Bir kasa dokunun veya arayın</p><h1 class="genis">Kasa dokunun, bilgisi açılsın</h1><p class="genis">Her kas için origo, insersiyo, sinir, palpasyon, kas testi ve germe bilgisi var.</p>
   <label><span class="atla">Kas ara</span><input type="search" id="ara" placeholder="Kas, sinir veya hareket arayın" value="${sorgu.replace(/"/g, "&quot;")}"></label>
   <div class="cip kay" role="group" aria-label="Bölge"><button data-b="" aria-pressed="${!suzgec}">Tüm vücut</button>${Object.entries(BOLGE).map(([i, a]) => `<button data-b="${i}" aria-pressed="${suzgec === i}">${a}</button>`).join("")}</div>
   <ul class="liste" id="kasliste"></ul>`;
@@ -59,7 +64,7 @@ function donusAdi(h) {
 function kas(id) {
   const k = KAS[id], h = HAREKET.filter(x => x.kas.includes(id)), sn = SINIRLER.filter(s => k.sk.includes(s.id));
   const ayni = KASLAR.filter(x => x.b === k.b), i = ayni.indexOf(k), sonraki = ayni[(i + 1) % ayni.length], onceki_ = ayni[(i + ayni.length - 1) % ayni.length], pl = PILATES.filter(p => p.gruplar.some(g => g.tur === "ana" && g.kas.includes(id)));
-  panel.innerHTML = `<button class="geri" id="geri">${donusAdi(donus)}</button>
+  panel.innerHTML = `${mbar(k.ad, k.latin, donus, donusAdi(donus), "kas-", onceki_, sonraki)}<button class="geri" id="geri">${donusAdi(donus)}</button>
   <div><h1>${k.ad}</h1><p class="latin" lang="la">${k.latin}</p></div>
   <ul class="fonk">${k.f.map(x => `<li>${x}</li>`).join("")}</ul>
   <div class="sira"><button class="dugme" id="tek" aria-pressed="${tekMi(k)}">Tek başına göster</button></div>
@@ -78,7 +83,7 @@ function kas(id) {
 let oynat = 0;
 function eklem(id) {
   const h = HAREKET.find(x => x.id === id) || HAREKET.find(x => x.id === "diz-fleksiyon"), grup = EKLEMLER.find(e => e.ad === h.eklem);
-  panel.innerHTML = `<h1>${tamAd(h)}</h1>
+  panel.innerHTML = `${mbar(tamAd(h), "", null, "", "eklem-", ...komsu(HAREKET, h))}<h1>${tamAd(h)}</h1>
   <div><div class="derece"><b id="derece">0°</b><span>Normal: 0°–${h.max}°</span></div>
   <input type="range" id="aci" min="0" max="${h.max}" value="0" aria-label="Hareket açısı"><div class="uc"><span>0°</span><span>${h.max}°</span></div></div>
   <label><span class="atla">Eklem</span><select id="eklemsec">${EKLEMLER.map(e => `<option value="${e.h[0].id}"${e === grup ? " selected" : ""}>${e.ad}</option>`).join("")}</select></label>
@@ -102,11 +107,11 @@ function eklem(id) {
 function sinirler(id) {
   const s = SINIRLER.find(x => x.id === id), gr = [...new Set(SINIRLER.map(x => x.g))];
   if (!s) {
-    panel.innerHTML = `<h1>Sinir seçin, çalıştırdığı kaslar yansın</h1><p>Her sinirde kök düzeyi, seyri ve hasarında görülen tablo yer alır.</p>${gr.map(g => `<h3>${g}</h3><ul class="liste">${SINIRLER.filter(x => x.g === g).map(x => `<li><a href="#sinir-${x.id}"><span>${x.ad}</span><small>${x.kok}</small></a></li>`).join("")}</ul>`).join("")}`;
+    panel.innerHTML = `<h1 class="genis">Sinir seçin, çalıştırdığı kaslar yansın</h1><p class="genis">Her sinirde kök düzeyi, seyri ve hasarında görülen tablo yer alır.</p>${gr.map(g => `<h3>${g}</h3><ul class="liste">${SINIRLER.filter(x => x.g === g).map(x => `<li><a href="#sinir-${x.id}"><span>${x.ad}</span><small>${x.kok}</small></a></li>`).join("")}</ul>`).join("")}`;
     S.goster({ sec: [], tek: false, eklem: null }); return S.butunGovde(18);
   }
   const l = KASLAR.filter(k => k.sk.includes(s.id));
-  panel.innerHTML = `<button class="geri" id="geri">Sinir listesine dön</button><div><h1>${s.ad}</h1><p class="latin">${s.kok}</p></div>
+  panel.innerHTML = `${mbar(s.ad, s.kok, "sinirler", "Sinir listesine dön", "sinir-", ...komsu(SINIRLER, s))}<button class="geri" id="geri">Sinir listesine dön</button><div><h1>${s.ad}</h1><p class="latin">${s.kok}</p></div>
   <div class="klinik"><h3>Hasarında</h3><p>${s.bul}</p></div>
   <dl><dt>Seyri</dt><dd>${s.yol}</dd><dt>Dikkat</dt><dd>${s.bak}</dd></dl>
   <h2>Çalıştırdığı kaslar</h2><ul class="liste">${l.map(satir).join("")}</ul>`;
@@ -133,7 +138,7 @@ function pilSahne(h, kasId = null) {
 }
 function pilatesKas(h, k) {
   const g = h.gruplar.filter(x => x.kas.includes(k.id));
-  panel.innerHTML = `<button class="geri" id="geri">${donusAdi("pilates-" + h.id)}</button>
+  panel.innerHTML = `${mbar(k.ad, h.ad + " hareketinde", "pilates-" + h.id, donusAdi("pilates-" + h.id))}<button class="geri" id="geri">${donusAdi("pilates-" + h.id)}</button>
   <div><h1>${k.ad}</h1><p class="latin" lang="la">${k.latin}</p></div>
   <div><h2>Bu harekette</h2>${g.length ? `<ul class="gruplar">${g.map(x => `<li><i class="${x.tur}"></i><div><b>${x.ad}</b> <small>${TUR[x.tur]}</small><p>${x.n}</p></div></li>`).join("")}</ul>` : `<p>Öne çıkan kaslardan değil.</p>`}</div>
   <ul class="fonk">${k.f.map(x => `<li>${x}</li>`).join("")}</ul>
@@ -149,13 +154,13 @@ function pilates(yol) {
       const l = PILATES.filter(x => !pgrup || x.grup === pgrup);
       $("#pliste").innerHTML = l.map(x => `<li><a href="#pilates-${x.id}"><div><b>${x.ad}</b><small>${x.sev}</small></div><p>${x.gruplar.filter(g => g.tur === "ana").map(g => g.ad).join(", ")}</p></a></li>`).join("");
     };
-    panel.innerHTML = `<h1>Hangi hareket hangi kası çalıştırır?</h1><p>Bir hareket seçin. Model hareketi yapar, çalışan kas grupları renklenir.</p>
+    panel.innerHTML = `<h1 class="genis">Hangi hareket hangi kası çalıştırır?</h1><p class="genis">Bir hareket seçin. Model hareketi yapar, çalışan kas grupları renklenir.</p>
     <div class="cip kay" role="group" aria-label="Hareket grubu"><button data-b="" aria-pressed="${!pgrup}">Tümü</button>${Object.entries(PGRUP).map(([i, a]) => `<button data-b="${i}" aria-pressed="${pgrup === i}">${a}</button>`).join("")}</div><ul class="pliste" id="pliste"></ul>`;
     panel.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { pgrup = b.dataset.b || null; panel.querySelectorAll("[data-b]").forEach(x => x.setAttribute("aria-pressed", x === b)); ciz(); });
     ciz(); return pilSahne(PILATES.find(x => x.id === "omuz-koprusu"));
   }
   const i = PILATES.indexOf(h), n = PILATES.length;
-  panel.innerHTML = `<button class="geri" id="geri">Hareket listesine dön</button>
+  panel.innerHTML = `${mbar(h.ad, `<span lang="en">${h.en}</span>, ${h.sev.toLocaleLowerCase("tr")}`, "pilates", "Hareket listesine dön", "pilates-", PILATES[(i + n - 1) % n], PILATES[(i + 1) % n])}<button class="geri" id="geri">Hareket listesine dön</button>
   <div><h1>${h.ad}</h1><p class="latin"><span lang="en">${h.en}</span>, ${h.sev.toLocaleLowerCase("tr")} düzey</p></div>
   <p class="ne">${h.ne}</p>
   <div><h2>Etkilediği kas grupları</h2><ul class="gruplar">${h.gruplar.map(g => `<li><i class="${g.tur}"></i><div><b>${g.ad}</b> <small>${TUR[g.tur]}</small><p>${g.n}</p><div class="cip">${g.kas.map(k => `<a href="#pilates-${h.id}--${k}">${KAS[k].ad}</a>`).join("")}</div></div></li>`).join("")}</ul></div>
@@ -277,8 +282,8 @@ function git() {
     if (h.startsWith("kas-") && KAS[h.slice(4)]) kas(h.slice(4)); else if (bolum === "eklem") eklem(h.slice(6)); else if (bolum === "sinirler") sinirler(h.startsWith("sinir-") ? h.slice(6) : null);
     else if (pil) pilates(h.startsWith("pilates-") ? h.slice(8) : null); else if (bolum === "sinav") sinavCiz(); else atlas();
     $("#sahne").classList.toggle("duz", pil || bolum === "sinirler");
-    S.payAyarla(...(!mobil.matches ? (pil ? [40, 0, 70] : [0, 0, 0]) : bolum === "eklem" ? [0, 0, 16] : pil ? [44, 0, 62] : bolum === "sinirler" ? [44, 0, 14] : [44, 46, 14]));
-    if (bolum !== onceki) oranAyarla(bolum === "sinav" ? .38 : elle ?? .48);
+    S.payAyarla(...(!mobil.matches ? (pil ? [40, 0, 70] : [0, 0, 0]) : bolum === "eklem" ? [0, 0, 16] : pil ? [48, 0, 60] : bolum === "sinirler" ? [44, 0, 14] : [44, 46, 14]));
+    if (bolum !== onceki) oranAyarla(bolum === "sinav" ? .38 : elle ?? (pil ? .56 : .52));
     panel.insertAdjacentHTML("beforeend", KAYNAK); panel.scrollTop = yer; scrollTo(0, 0); panel.querySelectorAll(".kay").forEach(k => { const a = k.querySelector("[aria-pressed=true],[aria-current]"); if (a) k.scrollLeft = a.offsetLeft - k.offsetLeft - 60; });
   }
   document.title = (bolum === "atlas" && h !== "atlas" && KAS[h.slice(4)] ? KAS[h.slice(4)].ad + " | " : "") + "Origo Anatomi"; onceki = bolum; oncekiYol = h;

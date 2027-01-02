@@ -74,7 +74,7 @@ const pay = { ust: 0, sag: 0, alt: 0 };
 export function payAyarla(ust, sag, alt) { Object.assign(pay, { ust, sag, alt }); if (cizer) boyut(); }
 function uzaklik([, yc, , kutu]) {
   const w = sahneEl.clientWidth, h = sahneEl.clientHeight, tg = Math.tan(kamera.fov * Math.PI / 360), ty = tg * Math.max(.35, (h - pay.ust - pay.alt) / h), tx = tg * w / h * Math.max(.35, (w - pay.sag) / w);
-  return kutu ? Math.max(kutu[0] / tx, kutu[1] / ty) + 220 : yc / Math.min(tx, ty);
+  return kutu ? Math.max(kutu[0] / tx, kutu[1] / ty) + (w < 600 ? 120 : 220) : yc / Math.min(tx, ty);
 }
 let sonCerceve = null;
 function boyut() {
@@ -189,7 +189,7 @@ export function pilGorunum(yon) {
   const c = k.getCenter(new T.Vector3()), b = k.getSize(new T.Vector3()), v = { yan: h.bak || [-1, .22, .28], ust: h.bak ? [0, 1, .15] : [-.15, 1, 0], on: h.minder ? [1, .3, .15] : [h.onz ? 0 : -.12, .35, h.onz || 1] }[yon];
   const gen = yon === "on" ? Math.max(b.x, 300) : Math.max(b.z, b.x), yuk = yon === "ust" ? Math.min(b.x, b.z) : b.y;
   minder.rotation.y = h.minder ? Math.PI / 2 : 0; minder.position.x = h.minder ? c.x : 0; minder.position.z = h.minder ? 0 : c.z;
-  cercevele(c.toArray(), 0, v, false, [gen / 2 + 70, yuk / 2 + 90]);
+  cercevele(c.toArray(), 0, v, false, pay.sag || pay.alt > 55 && sahneEl.clientWidth < 600 ? [gen / 2 + 35, yuk / 2 + 40] : [gen / 2 + 70, yuk / 2 + 90]);
 }
 export function kasCercevele(ids, aci, yuk, aninda) {
   const k = new T.Box3(); let var_ = 0;
