@@ -1,0 +1,123 @@
+// Eklem hareketleri. Açı değerleri derece cinsinden, AAOS referans değerleri.
+// zincir: gövdeden uca doğru dönüşler [eklem, eksen, açı]. "*" kaydırıcıdaki açıdır.
+// uc: hareketli kolu çizen nokta (parça, koordinat). bak: kamera yönü.
+const X=[1,0,0], Y=[0,1,0], Z=[0,0,1], eX=[-1,0,0], eY=[0,-1,0], eZ=[0,0,-1];
+const YAN=[-1,0.04,0.02], ON=[0,0.03,1], ARKA=[0,0.05,-1], UST=[0,1,0.02];
+const KOL=[["omuz",Z,10],["dirsek",X,11]];          // kolu dik duruma getirir
+const DIRSEK90=["dirsek",eX,79];
+const el=["karpal",[-262,752,54]], onk=["radius",[-250,822,26]], hum=["humerus",[-209,1055,-20]];
+const fem=["femur",[-73,420,-20]], tib=["tibia",[-76,52,-18]], ayk=["ayak",[-80,20,140]], tepe=["kafa",[0,1638,20]], burun=["kafa",[0,1530,120]];
+
+export const EKLEMLER = [
+{ ad:"Omuz", h:[
+  { id:"omuz-fleksiyon", ad:"Fleksiyon", max:180, omuz:1, zincir:[["omuz",eX,"*"],...KOL], uc:hum, bak:YAN, poz:"Sırtüstü, dizler bükülü, kol gövde yanında.",
+    piv:"Akromionun dış kenarı", sabit:"Gövdenin orta aksiller çizgisi", har:"Humerusun dış orta çizgisi, lateral epikondile", kas:["deltoid","pektoralis-major","korakobrakialis","biseps"] },
+  { id:"omuz-ekstansiyon", ad:"Ekstansiyon", max:60, zincir:[["omuz",X,"*"],...KOL], uc:hum, bak:YAN, poz:"Yüzüstü, kol gövde yanında, dirsek hafif bükülü.",
+    piv:"Akromionun dış kenarı", sabit:"Gövdenin orta aksiller çizgisi", har:"Humerusun dış orta çizgisi", kas:["latissimus","teres-major","deltoid","triseps"] },
+  { id:"omuz-abduksiyon", ad:"Abdüksiyon", max:180, omuz:1, zincir:[["omuz",eZ,"*"],...KOL], uc:hum, bak:ON, poz:"Sırtüstü, kol dış rotasyonda (avuç tavana bakar).",
+    piv:"Akromionun ön kenarı", sabit:"Sternumun orta çizgisine paralel", har:"Humerusun ön orta çizgisi", kas:["supraspinatus","deltoid","serratus-anterior","trapez-ust","trapez-alt"],
+    not:"Kol yükselirken humerus ile skapula yaklaşık 2:1 oranında hareket eder (skapulohumeral ritim)." },
+  { id:"omuz-ic-rotasyon", ad:"İç rotasyon", max:70, zincir:[["omuz",eZ,90],["omuz",Y,"*"],...KOL,DIRSEK90], uc:onk, piv0:"dirsek", bak:YAN, poz:"Sırtüstü, omuz 90° abdüksiyonda, dirsek 90° bükülü.",
+    piv:"Olekranon", sabit:"Yere dik", har:"Ulna boyunca, stiloid çıkıntıya", kas:["subskapularis","teres-major","latissimus","pektoralis-major"] },
+  { id:"omuz-dis-rotasyon", ad:"Dış rotasyon", max:90, zincir:[["omuz",eZ,90],["omuz",eY,"*"],...KOL,DIRSEK90], uc:onk, piv0:"dirsek", bak:YAN, poz:"Sırtüstü, omuz 90° abdüksiyonda, dirsek 90° bükülü.",
+    piv:"Olekranon", sabit:"Yere dik", har:"Ulna boyunca, stiloid çıkıntıya", kas:["infraspinatus","teres-minor","deltoid"] },
+]},
+{ ad:"Dirsek ve önkol", h:[
+  { id:"dirsek-fleksiyon", ad:"Dirsek fleksiyonu", max:150, zincir:[KOL[0],["dirsek",eX,"*"],KOL[1]], uc:onk, bak:YAN, poz:"Sırtüstü, kol gövde yanında, önkol supinasyonda.",
+    piv:"Lateral epikondil", sabit:"Humerusun dış orta çizgisi, akromiona", har:"Radiusun dış orta çizgisi, stiloid çıkıntıya", kas:["brakialis","biseps","brakioradialis"],
+    not:"Ekstansiyon normalde 0°'dir. Tam düzelmiyorsa eksik açı ayrıca yazılır (örneğin 15°–150°)." },
+  { id:"pronasyon", ad:"Pronasyon", max:80, zincir:[...KOL,DIRSEK90,["radioulnar",Y,80],["radioulnar",Y,"*"]], uc:["karpal",[-305,795,50]], piv0:"bilek", bak:[-0.25,0.12,1], poz:"Otururken dirsek gövdede ve 90° bükülü, başparmak yukarıda.",
+    piv:"Ulnar stiloidin yan tarafı", sabit:"Humerusa paralel", har:"Önkolun sırt yüzü, el bileğinin hemen üstü", kas:["pronator-teres","pronator-kuadratus"] },
+  { id:"supinasyon", ad:"Supinasyon", max:80, zincir:[...KOL,DIRSEK90,["radioulnar",Y,80],["radioulnar",eY,"*"]], uc:["karpal",[-305,795,50]], piv0:"bilek", bak:[-0.25,0.12,1], poz:"Otururken dirsek gövdede ve 90° bükülü, başparmak yukarıda.",
+    piv:"Ulnar stiloidin iç tarafı", sabit:"Humerusa paralel", har:"Önkolun ön yüzü, el bileğinin hemen üstü", kas:["biseps","supinator"] },
+]},
+{ ad:"El bileği", h:[
+  { id:"bilek-fleksiyon", ad:"Fleksiyon", max:80, zincir:[...KOL,["bilek",eX,"*"]], uc:el, bak:YAN, poz:"Önkol masada, el masanın kenarından sarkar. Parmaklar gevşek.",
+    piv:"Triquetrumun dış yanı", sabit:"Ulnanın dış orta çizgisi", har:"5. metakarpın dış orta çizgisi", kas:["fkr","fku","palmaris-longus","fds"] },
+  { id:"bilek-ekstansiyon", ad:"Ekstansiyon", max:70, zincir:[...KOL,["bilek",X,"*"]], uc:el, bak:YAN, poz:"Önkol masada, el masanın kenarından sarkar. Parmaklar gevşek.",
+    piv:"Triquetrumun dış yanı", sabit:"Ulnanın dış orta çizgisi", har:"5. metakarpın dış orta çizgisi", kas:["ekrl","ekrb","eku","ekstansor-digitorum"] },
+  { id:"radial-deviasyon", ad:"Radial deviasyon", max:20, zincir:[...KOL,["bilek",eZ,"*"]], uc:el, bak:ON, poz:"Önkol ve el masada, avuç aşağıda.",
+    piv:"Kapitat", sabit:"Önkolun orta çizgisi, lateral epikondile", har:"3. metakarp", kas:["fkr","ekrl","apl"] },
+  { id:"ulnar-deviasyon", ad:"Ulnar deviasyon", max:30, zincir:[...KOL,["bilek",Z,"*"]], uc:el, bak:ON, poz:"Önkol ve el masada, avuç aşağıda.",
+    piv:"Kapitat", sabit:"Önkolun orta çizgisi, lateral epikondile", har:"3. metakarp", kas:["fku","eku"] },
+]},
+{ ad:"Kalça", h:[
+  { id:"kalca-fleksiyon", ad:"Fleksiyon", max:120, diz:0.9, zincir:[["kalca",eX,"*"]], uc:fem, bak:YAN, poz:"Sırtüstü. Kalça bükülürken diz de serbestçe bükülür.",
+    piv:"Trochanter major", sabit:"Pelvisin dış orta çizgisi", har:"Femurun dış orta çizgisi, lateral epikondile", kas:["iliopsoas","rektus-femoris","tfl","sartorius"],
+    not:"Diz düzken hamstring gerginliği nedeniyle açı belirgin olarak daha küçüktür." },
+  { id:"kalca-ekstansiyon", ad:"Ekstansiyon", max:20, zincir:[["kalca",X,"*"]], uc:fem, bak:YAN, poz:"Yüzüstü, diz düz, pelvis sabit.",
+    piv:"Trochanter major", sabit:"Pelvisin dış orta çizgisi", har:"Femurun dış orta çizgisi", kas:["gluteus-maksimus","biseps-femoris","semitendinosus","semimembranosus"],
+    not:"Kaynaklarda 20° ile 30° arasında değişir. Bel lordozunun artması yanlış yüksek değer verir." },
+  { id:"kalca-abduksiyon", ad:"Abdüksiyon", max:45, zincir:[["kalca",eZ,"*"]], uc:fem, bak:ON, poz:"Sırtüstü, diz düz, pelvis sabit.",
+    piv:"Aynı taraf SIAS", sabit:"İki SIAS'ı birleştiren çizgi", har:"Femurun ön orta çizgisi, patellaya", kas:["gluteus-medius","gluteus-minimus","tfl"] },
+  { id:"kalca-adduksiyon", ad:"Addüksiyon", max:30, diger:1, zincir:[["kalca",Z,"*"]], uc:fem, bak:ON, poz:"Sırtüstü, diğer bacak yana açılmış.",
+    piv:"Aynı taraf SIAS", sabit:"İki SIAS'ı birleştiren çizgi", har:"Femurun ön orta çizgisi, patellaya", kas:["adduktor-longus","adduktor-magnus","adduktor-brevis","grasilis","pektineus"] },
+  { id:"kalca-ic-rotasyon", ad:"İç rotasyon", max:45, zincir:[["kalca",eX,90],["kalca",Y,"*"],["diz",X,90]], uc:tib, piv0:"diz", bak:ON, poz:"Otururken kalça ve diz 90° bükülü.",
+    piv:"Patellanın ön yüzü", sabit:"Yere dik", har:"Tibianın ön kenarı, iki malleolün ortasına", kas:["gluteus-minimus","gluteus-medius","tfl"],
+    not:"Kalça içe dönerken ayak dışa gider." },
+  { id:"kalca-dis-rotasyon", ad:"Dış rotasyon", max:45, zincir:[["kalca",eX,90],["kalca",eY,"*"],["diz",X,90]], uc:tib, piv0:"diz", bak:ON, poz:"Otururken kalça ve diz 90° bükülü.",
+    piv:"Patellanın ön yüzü", sabit:"Yere dik", har:"Tibianın ön kenarı, iki malleolün ortasına", kas:["piriformis","kalca-derin","gluteus-maksimus","sartorius"],
+    not:"Kalça dışa dönerken ayak içe gider." },
+]},
+{ ad:"Diz", h:[
+  { id:"diz-fleksiyon", ad:"Fleksiyon", max:135, zincir:[["kalca",eX,70],["diz",X,"*"]], uc:tib, bak:YAN, poz:"Sırtüstü; topuk kalçaya doğru kaydırılır.",
+    piv:"Femurun lateral epikondili", sabit:"Femurun dış orta çizgisi, trochanter majora", har:"Fibulanın dış orta çizgisi, dış malleole", kas:["biseps-femoris","semitendinosus","semimembranosus","gastroknemius","popliteus"],
+    not:"Ekstansiyon normalde 0°'dir. Diz protezi sonrası hem fleksiyon hem tam ekstansiyon kaydedilir." },
+]},
+{ ad:"Ayak bileği", h:[
+  { id:"dorsifleksiyon", ad:"Dorsifleksiyon", max:20, zincir:[["kalca",eX,90],["diz",X,90],["ayakbilegi",eX,"*"]], uc:ayk, bak:YAN, poz:"Otururken diz 90° bükülü (gastroknemius gevşek).",
+    piv:"Dış malleol", sabit:"Fibulanın dış orta çizgisi, fibula başına", har:"5. metatarsa paralel", kas:["tibialis-anterior","ehl","edl"],
+    not:"Diz düzken açı belirgin azalıyorsa gastroknemius kısalığı düşünülür." },
+  { id:"plantar-fleksiyon", ad:"Plantar fleksiyon", max:50, zincir:[["kalca",eX,90],["diz",X,90],["ayakbilegi",X,"*"]], uc:ayk, bak:YAN, poz:"Otururken diz 90° bükülü, ayak serbest.",
+    piv:"Dış malleol", sabit:"Fibulanın dış orta çizgisi, fibula başına", har:"5. metatarsa paralel", kas:["gastroknemius","soleus","tibialis-posterior"] },
+  { id:"inversiyon", ad:"İnversiyon", max:35, zincir:[["subtalar",Z,"*"]], uc:["ayak",[-85,-30,20]], bak:ON, yakin:"ayak", poz:"Otururken bacak masadan sarkar.",
+    piv:"Ayak bileğinin ön yüzü, iki malleolün ortası", sabit:"Tibianın ön kenarı", har:"2. metatarsın ön orta çizgisi", kas:["tibialis-posterior","tibialis-anterior"] },
+  { id:"eversiyon", ad:"Eversiyon", max:15, zincir:[["subtalar",eZ,"*"]], uc:["ayak",[-85,-30,20]], bak:ON, yakin:"ayak", poz:"Otururken bacak masadan sarkar.",
+    piv:"Ayak bileğinin ön yüzü, iki malleolün ortası", sabit:"Tibianın ön kenarı", har:"2. metatarsın ön orta çizgisi", kas:["peroneus-longus","peroneus-brevis"] },
+]},
+{ ad:"Boyun", h:[
+  { id:"boyun-fleksiyon", ad:"Fleksiyon", max:45, zincir:[["boyun",X,"*"]], uc:tepe, bak:YAN, poz:"Otururken sırt destekli, omuzlar gevşek.",
+    piv:"Dış kulak yolu", sabit:"Yere dik", har:"Burun tabanı", kas:["scm","longus-colli","skalen"] },
+  { id:"boyun-ekstansiyon", ad:"Ekstansiyon", max:45, zincir:[["boyun",eX,"*"]], uc:tepe, bak:YAN, poz:"Otururken sırt destekli, omuzlar gevşek.",
+    piv:"Dış kulak yolu", sabit:"Yere dik", har:"Burun tabanı", kas:["splenius","trapez-ust","erektor-spina","suboksipital"] },
+  { id:"boyun-lateral", ad:"Lateral fleksiyon", max:45, zincir:[["boyun",Z,"*"]], uc:tepe, bak:ARKA, poz:"Otururken, omuz yükselmeden baş yana eğilir.",
+    piv:"C7 spinöz çıkıntı", sabit:"Yere dik", har:"Başın arka orta çizgisi", kas:["skalen","scm","levator-scapulae","trapez-ust"] },
+  { id:"boyun-rotasyon", ad:"Rotasyon", max:60, zincir:[["boyun",eY,"*"]], uc:burun, bak:UST, poz:"Otururken, baş yana döndürülür.",
+    piv:"Başın tepesi", sabit:"İki akromionu birleştiren çizgiye paralel", har:"Burun ucu", kas:["scm","splenius","suboksipital"],
+    not:"Dönüşün yaklaşık yarısı atlas ile aksis arasında olur." },
+]},
+{ ad:"Gövde", h:[
+  { id:"govde-fleksiyon", ad:"Fleksiyon", max:80, zincir:[["govde",X,"*"]], uc:["c7",[0,1393,-17]], bak:YAN, poz:"Ayakta, dizler düz, öne eğilme.",
+    piv:"Çoğunlukla mezura ile: C7–S1 arası uzama", sabit:"Gonyometrede: yere dik", har:"Gövdenin orta aksiller çizgisi", kas:["rektus-abdominis","eksternal-oblik","internal-oblik"],
+    not:"Lomber bölge için Schober testi kullanılır. Model sadeleştirilmiştir: hareket bel omurlarına dağıtılmıştır." },
+  { id:"govde-ekstansiyon", ad:"Ekstansiyon", max:25, zincir:[["govde",eX,"*"]], uc:["c7",[0,1393,-17]], bak:YAN, poz:"Ayakta, eller belde, geriye eğilme.",
+    piv:"Çoğunlukla mezura ile: C7–S1 arası kısalma", sabit:"Gonyometrede: yere dik", har:"Gövdenin orta aksiller çizgisi", kas:["erektor-spina","multifidus"] },
+  { id:"govde-lateral", ad:"Lateral fleksiyon", max:35, zincir:[["govde",Z,"*"]], uc:["c7",[0,1393,-17]], bak:ARKA, poz:"Ayakta, pelvis sabit, yana eğilme.",
+    piv:"S1 spinöz çıkıntı", sabit:"Yere dik", har:"C7 spinöz çıkıntı", kas:["kuadratus-lumborum","eksternal-oblik","internal-oblik","erektor-spina"] },
+  { id:"govde-rotasyon", ad:"Rotasyon", max:45, zincir:[["govde",eY,"*"]], uc:["sternum",[0,1300,60]], bak:UST, poz:"Otururken pelvis sabit, gövde döndürülür.",
+    piv:"Başın tepesi", sabit:"İki krista iliakaya paralel", har:"İki akromionu birleştiren çizgi", kas:["eksternal-oblik","internal-oblik","multifidus"],
+    not:"Gerçekte rotasyonun çoğu torakal omurlardan gelir; modelde hareket sadeleştirilmiştir." },
+]},
+];
+
+export const SINIRLER = [
+ { id:"fasiyal", ad:"N. facialis", kok:"VII. kranial sinir", g:"Baş ve boyun", yol:"Kulak arkasından çıkar, parotis bezi içinden yüze dağılır.", bul:"Yüz felci: göz kapanmaz, ağız köşesi düşer.", bak:"Göz koruması, ayna egzersizi, simetri." },
+ { id:"trigeminal", ad:"N. trigeminus (V3)", kok:"V. kranial sinir", g:"Baş ve boyun", yol:"Kafa tabanından çıkıp çiğneme kaslarına gider.", bul:"Çene hasarlı tarafa kayar, ısırma zayıflar.", bak:"Çeneyi açarken sapma izlenir." },
+ { id:"aksesuar", ad:"N. accessorius", kok:"XI. kranial sinir", g:"Baş ve boyun", yol:"Boynun yan üçgeninden yüzeyel geçer.", bul:"Omuz düşer, kol 90° üstüne zor kalkar.", bak:"Boyun lenf bezi cerrahisi sonrası akılda tutulur." },
+ { id:"frenik", ad:"N. phrenicus", kok:"C3–C5", g:"Baş ve boyun", yol:"Skalen ön yüzünden göğse iner.", bul:"Diyafram yarısı hareketsiz kalır, nefes darlığı olur.", bak:"Solunum paterni ve satürasyon izlenir." },
+ { id:"dorsal-skapular", ad:"N. dorsalis scapulae", kok:"C5", g:"Üst ekstremite", yol:"Orta skaleni deler, skapulanın iç kenarına iner.", bul:"Skapula omurgadan uzaklaşır.", bak:"Romboid kasılması palpe edilir." },
+ { id:"uzun-torasik", ad:"N. thoracicus longus", kok:"C5–C7", g:"Üst ekstremite", yol:"Göğüs yan duvarında yüzeyel iner.", bul:"Kanat skapula.", bak:"Duvara itme testi ile izlenir." },
+ { id:"supraskapular", ad:"N. suprascapularis", kok:"C5–C6", g:"Üst ekstremite", yol:"Skapulanın üst çentiğinden geçer.", bul:"Abdüksiyon başlangıcı ve dış rotasyon zayıflar.", bak:"Skapula arkasında erime aranır." },
+ { id:"aksiller", ad:"N. axillaris", kok:"C5–C6", g:"Üst ekstremite", yol:"Humerusun cerrahi boynunu arkadan dolanır.", bul:"Omuz abdüksiyonu zayıflar, omuz yuvarlaklığı düzleşir.", bak:"Omuz çıkığı sonrası dış yüzde duyu kontrolü." },
+ { id:"muskulokutan", ad:"N. musculocutaneus", kok:"C5–C7", g:"Üst ekstremite", yol:"Korakobrakialisi deler, kolun önünde ilerler.", bul:"Dirsek fleksiyonu ve supinasyon zayıflar.", bak:"Önkol dış yüzünde duyu kaybı." },
+ { id:"radial", ad:"N. radialis", kok:"C5–T1", g:"Üst ekstremite", yol:"Humerusun arkasında spiral olukta kemiğe yapışık geçer.", bul:"Düşük el: el bileği ve parmaklar kaldırılamaz.", bak:"Humerus cisim kırığı; statik veya dinamik el bileği ateli." },
+ { id:"median", ad:"N. medianus", kok:"C5–T1", g:"Üst ekstremite", yol:"Dirsek çukurundan önkola, karpal tünelden ele geçer.", bul:"Oppozisyon kaybı, tenar erime, ilk üç buçuk parmakta uyuşma.", bak:"Karpal tünel: gece ateli, Phalen ve Tinel testleri." },
+ { id:"ulnar", ad:"N. ulnaris", kok:"C8–T1", g:"Üst ekstremite", yol:"Medial epikondilin arkasında yüzeyeldir, Guyon kanalından ele geçer.", bul:"Pençe el (4.–5. parmak), Froment belirtisi.", bak:"Dirsek üzerine yaslanmaktan kaçınılır." },
+ { id:"femoral", ad:"N. femoralis", kok:"L2–L4", g:"Alt ekstremite", yol:"İnguinal ligamentin altından uyluğun önüne geçer.", bul:"Diz ekstansiyonu zayıflar, diz boşalır, patella refleksi azalır.", bak:"Merdiven inişinde düşme riski." },
+ { id:"obturator", ad:"N. obturatorius", kok:"L2–L4", g:"Alt ekstremite", yol:"Obturator kanaldan uyluğun içine geçer.", bul:"Kalça addüksiyonu zayıflar, yürürken bacak dışa savrulur.", bak:"Pelvis kırığı ve cerrahisi sonrası değerlendirilir." },
+ { id:"sup-gluteal", ad:"N. gluteus superior", kok:"L4–S1", g:"Alt ekstremite", yol:"Piriformisin üstünden kalçaya çıkar.", bul:"Trendelenburg yürüyüşü.", bak:"Kalça içi enjeksiyonda üst dış bölge seçilir." },
+ { id:"inf-gluteal", ad:"N. gluteus inferior", kok:"L5–S2", g:"Alt ekstremite", yol:"Piriformisin altından kalçaya çıkar.", bul:"Sandalyeden kalkma ve merdiven çıkma zorlaşır.", bak:"Topuk vuruşunda gövdenin arkaya atılması izlenir." },
+ { id:"tibial", ad:"N. tibialis", kok:"L4–S3", g:"Alt ekstremite", yol:"Diz arkasından baldıra, iç malleol arkasından tabana iner.", bul:"Parmak ucunda yükselemez, ayak tabanında duyu kaybı.", bak:"Taban derisi günlük kontrol edilir." },
+ { id:"derin-peroneal", ad:"N. fibularis profundus", kok:"L4–S1", g:"Alt ekstremite", yol:"Fibula başını dolanan ana sinirden ayrılır, bacağın ön kompartmanına girer.", bul:"Düşük ayak, steppage yürüyüşü, 1. parmak arasında duyu kaybı.", bak:"AFO; fibula başına bası yapan alçı ve pozisyonlardan kaçınma." },
+ { id:"yuzeyel-peroneal", ad:"N. fibularis superficialis", kok:"L5–S1", g:"Alt ekstremite", yol:"Bacağın dış kompartmanında iner.", bul:"Eversiyon zayıflar, ayak sırtında duyu kaybı.", bak:"Ayak bileği burkulması riski artar." },
+];

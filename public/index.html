@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Origo Anatomi: 3 boyutlu kas atlası</title>
+<meta name="claude:search" content="Fizik tedavi teknikerleri ve öğrencileri için Türkçe, 3 boyutlu kas atlası. Kasa dokununca origo, insersiyo, sinir, fonksiyon, palpasyon, kas testi ve germe bilgisi açılır. Eklem hareket açıklığı gonyometreyle, sinirler, 20 pilates hareketi ve çalışma sınavı aynı iskelet üzerinde gösterilir.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Fizik tedavi teknikerleri için 3 boyutlu kas atlası: 102 kas kaydı, eklem hareket açıklığı, sinirler, pilates hareketleri, kas testi ve sınav.">
+<link rel="canonical" href="https://origoanatomi.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://origoanatomi.com/">
+<meta property="og:title" content="Origo Anatomi: 3 boyutlu kas atlası">
+<meta property="og:description" content="102 kas kaydı, eklem açıklığı, sinirler, pilates hareketleri ve kas testi. Türkçe ve ücretsiz.">
+<meta property="og:image" content="https://origoanatomi.com/paylasim.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#262825">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262825'/%3E%3Cpath d='M6 16C10 7 22 7 26 16C22 25 10 25 6 16Z' fill='%23A7CF9B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header>
+  <a class="marka" href="#atlas"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M0 10h5M27 10h5" stroke="#E9E1D3" stroke-width="3"/><path d="M4 10C9 0 23 0 28 10C23 20 9 20 4 10Z" fill="#A7CF9B"/></svg>Origo Anatomi</a>
+  <nav aria-label="Bölümler">
+    <a href="#atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 9.5h14M12 9v6M12 15l-3.5 7M12 15l3.5 7"/></svg><span class="uzun">Atlas</span><span class="kisa">Atlas</span></a>
+    <a href="#kaslar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="uzun">Kaslar</span><span class="kisa">Kaslar</span></a>
+    <a href="#eklem" aria-label="Eklem açıklığı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 20M4 20L16 5"/><path d="M12.5 20a8.5 8.5 0 0 0-3.2-6.6"/></svg><span class="uzun">Eklem açıklığı</span><span class="kisa">Eklem</span></a>
+    <a href="#sinirler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8M12 10c0 4-6 4-6 11M12 10c0 4 6 4 6 11M12 10v12"/></svg><span class="uzun">Sinirler</span><span class="kisa">Sinirler</span></a>
+    <a href="#pilates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20"/><circle cx="5" cy="9" r="2.2"/><path d="M6.5 11.5L12 17L21 6M8 13l7-2"/></svg><span class="uzun">Pilates</span><span class="kisa">Pilates</span></a>
+    <a href="#test" aria-label="Kas testi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h8l4-11"/><path d="M5 12.5c2-2 4-2 6 0"/><circle cx="17" cy="4.5" r="2"/><path d="M3 21h18"/></svg><span class="uzun">Kas testi</span><span class="kisa">Test</span></a>
+    <a href="#sinav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6.5"/></svg><span class="uzun">Sınav</span><span class="kisa">Sınav</span></a>
+  </nav>
+</header>
+<main id="icerik">
+  <div id="bolunmus">
+    <section id="sahne" aria-label="3 boyutlu model">
+      <canvas id="tuval" aria-label="Döndürülebilir 3 boyutlu iskelet ve kas modeli"></canvas>
+      <svg id="ustcizim" aria-hidden="true"></svg>
+      <div id="yukleniyor" role="status"><p>Anatomi modeli yükleniyor</p><div><i></i></div></div>
+      <div id="katman" role="group" aria-label="Katman"><button data-k="hepsi">Yüzeyel</button><button data-k="derin">Derin</button><button data-k="kemik">İskelet</button></div>
+      <div id="yonler" role="group" aria-label="Görünüm yönü"><button data-y="0">Ön</button><button data-y="90">Yan</button><button data-y="180">Arka</button><button id="ortala" aria-label="Görünümü ortala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div id="pilcubuk" hidden><button id="oynat" aria-label="Duraklat"></button><input type="range" id="pilkonum" min="0" max="1000" value="0" aria-label="Hareketin anı"><button id="tumkas" aria-pressed="false">Tüm kaslar</button></div>
+      <p id="ipucu">Sürükleyerek döndürün, bir kasa dokunun.</p>
+    </section>
+    <button id="tutamac" aria-label="Model ve bilgi alanının boyutunu değiştir"><i></i></button>
+    <section id="panel" tabindex="-1" aria-live="polite"></section>
+  </div>
+  <div id="sayfa" hidden></div>
+</main>
+<footer>
+  <p>Eğitim amaçlıdır. Uygulamalar hekimin tanı ve planına, fizyoterapistin yönlendirmesine göre yapılır.</p>
+  <p>3B model: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>. Model web için sadeleştirildi, sol taraf sağ taraftan yansıtıldı.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

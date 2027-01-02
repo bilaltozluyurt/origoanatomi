@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://origoanatomi.com/sitemap.xml
